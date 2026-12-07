@@ -5,206 +5,242 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexoProbe · Diagnóstico periodontal en 3D</title>
 <meta name="description" content="Periodontograma, radiografías, CBCT y modelos 3D en una sola pantalla. Segundo premio del EFP Digital Innovation Award 2026.">
+<link rel="alternate" hreflang="es" href="./">
+<link rel="alternate" hreflang="en" href="en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend+Exa:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<div class="page">
+
+<!-- CABECERA FIJA -->
+<header class="hd" data-tone="dark">
+  <a class="hd-logo" href="#inicio">NexoProbe</a>
+  <div class="hd-right">
+    <a class="hd-link" href="#fundadoras">Contacto</a>
+    <span class="lang" aria-label="Idioma"><a href="./" aria-current="page">ES</a><a href="en/" hreflang="en" lang="en">EN</a></span>
+    <button class="hd-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hd-menu-txt">Menú</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+
+<!-- MENÚ A PANTALLA COMPLETA -->
+<div class="menu" id="menu" hidden>
+  <nav class="menu-nav" aria-label="Secciones">
+    <a href="#inicio"><small>01</small>Inicio</a>
+    <a href="#premio"><small>02</small>Premio EFP</a>
+    <a href="#plataforma"><small>03</small>Plataforma</a>
+    <a href="#video"><small>04</small>Vídeo</a>
+    <a href="#equipo"><small>05</small>Equipo</a>
+    <a href="#fundadoras"><small>06</small>Clínicas fundadoras</a>
+  </nav>
+  <p class="menu-foot">Un paciente. Un entorno. Una decisión.</p>
+</div>
+
+<!-- SONDA PERIODONTAL: progreso de lectura, de 0 a 6 mm (bolsa máxima del periodontograma de demostración) -->
+<div class="probe" aria-hidden="true">
+  <span class="probe-handle"></span>
+  <span class="probe-scale"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="probe-mark"></span>
+  <span class="probe-mm">0 mm</span>
+</div>
+
+<main class="page">
 
 <!-- HERO -->
-<section class="frame hero-frame" id="inicio">
-  <div class="sheet hero">
-    <nav class="nav" aria-label="Principal">
-      <a class="wordmark" href="#inicio">NexoProbe</a>
-      <div class="nav-links">
-        <a href="#plataforma">Plataforma</a>
-        <a href="#premio">Premio EFP</a>
-        <a href="#equipo">Equipo</a>
-        <a href="#video">Vídeo</a>
-      </div>
-      <a class="nav-contact" href="#fundadoras">Contacto</a>
-      <button class="nav-menu" type="button" aria-label="Abrir menú">Menú</button>
-    </nav>
-
-    <div class="hero-grid">
-      <div class="hero-left">
-        <h1 class="hero-h1"><span class="l1">Un paciente.</span><span>Un entorno.</span><span>Una decisión.</span></h1>
-        <p class="hero-p">Periodontograma, radiografías, CBCT y modelos 3D en una sola pantalla, para diagnosticar y explicar la periodontitis en la mitad de tiempo.</p>
-        <a class="award-chip" href="#premio">2.º premio · EFP Digital Innovation Award 2026</a>
-      </div>
-      <div class="hero-tooth"><div class="tooth-3d"><div class="tooth-float"><img src="assets/tooth_glass.png" alt="Molar 3D de cristal azul" width="537" height="852"></div></div></div>
-      <div class="hero-right">
-        <h2 class="hero-h2">Diagnóstico<br>periodontal 3D</h2>
-        <a class="pill hero-pill" href="#fundadoras"><span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg></span>Solicitar una demo</a>
-      </div>
+<section class="s-hero" id="inicio" data-tone="dark">
+  <div class="hero-bg" data-speed="0.25"><img src="assets/streaks.jpg" alt=""></div>
+  <div class="hero-tooth"><div class="tooth-3d"><div class="tooth-float"><img src="assets/tooth_glass.png" alt="Molar 3D de cristal azul" width="537" height="852"></div></div></div>
+  <div class="wrap hero-copy">
+    <p class="eyebrow"><span class="dot"></span>Diagnóstico periodontal 3D</p>
+    <h1 class="hero-title"><span class="ln"><span>Un paciente.</span></span><span class="ln"><span>Un entorno.</span></span><span class="ln"><span>Una decisión.</span></span></h1>
+    <p class="hero-body">Periodontograma, radiografías, CBCT y modelos 3D en una sola pantalla, para diagnosticar y explicar la periodontitis en la mitad de tiempo.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#fundadoras">Solicitar una demo<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn-text" href="#video"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>Ver el vídeo</a>
     </div>
-    <div class="watermark" aria-hidden="true">NexoProbe · Un solo entorno.</div>
   </div>
+  <a class="hero-award" href="#premio"><img src="assets/efp_award_logo_white.png" alt="" width="1465" height="580"><span>2.º premio<br>EFP Digital Innovation Award 2026</span></a>
+  <span class="scroll-cue" aria-hidden="true"><i></i></span>
 </section>
 
-<!-- PREMIO -->
-<section class="frame" id="premio">
-  <div class="sheet award">
-    <div class="award-card">
+<!-- PREMIO: escenario y ficha -->
+<section class="s-award" id="premio" data-tone="dark">
+  <div class="award-stage">
+    <header class="head center wrap">
+      <p class="eyebrow"><span class="dot"></span>EFP Digital Innovation Award 2026</p>
+      <h2 class="h2">Segundo premio europeo</h2>
+    </header>
+    <div class="award-drive" data-drive>
       <div class="award-lockup">
         <span class="award-wordmark">NexoProbe</span>
         <span class="award-x" aria-hidden="true"></span>
         <img class="award-logo" src="assets/efp_award_logo_white.png" alt="EFP Digital Innovation Award, supported by Haleon" width="1465" height="580">
       </div>
-      <div class="award-num">2.º premio</div>
-      <div class="award-name">Edición 2026</div>
     </div>
-    <div class="award-text">
-      <h2 class="h2">Premiados por la periodoncia europea</h2>
-      <p>El 16 de octubre de 2026 NexoProbe recibió el segundo premio del EFP Digital Innovation Award, el reconocimiento de la European Federation of Periodontology a la innovación digital en periodoncia, con el apoyo de Haleon.</p>
-      <div class="facts">
-        <div class="fact"><b>16 oct 2026</b><span>Entrega del premio</span></div>
-        <div class="fact"><b>EFP</b><span>European Federation of Periodontology</span></div>
-      </div>
-      <div class="news">
-        <a class="outline" href="https://www.efp.org/news-events/news/efp-digital-innovation-award-2026-winners-announced/" target="_blank" rel="noopener">Leer la noticia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="news-more">También lo han contado</p>
-        <div class="press">
-          <a class="press-logo" href="https://www.efp.org/news-events/news/efp-digital-innovation-award-2026-winners-announced/" target="_blank" rel="noopener" title="European Federation of Periodontology"><img src="assets/press/efp.png" alt="EFP, European Federation of Periodontology" class="pl-efp"></a>
-          <a class="press-logo" href="https://sepa.es/noticias/una-plataforma-espanola-de-ia-reconocida-entre-las-mejores-innovaciones-digitales-en-periodoncia/" target="_blank" rel="noopener" title="SEPA"><img src="assets/press/sepa.svg" alt="SEPA, Sociedad Española de Periodoncia" class="pl-sepa"></a>
-          <a class="press-logo" href="https://www.eldentistamoderno.com/texto-diario/mostrar/6090197/plataforma-espanola-ia-nexoprobe-reconocida-entre-mejores-innovaciones-digitales-periodoncia-efp" target="_blank" rel="noopener" title="El Dentista Moderno"><img src="assets/press/edm.png" alt="El Dentista Moderno" class="pl-edm"></a>
-          <a class="press-logo" href="https://www.b-one.dental/noticias/la-universidad-de-valencia-obtiene-el-segundo-premio-efp-digital-innovation-award-2026/" target="_blank" rel="noopener" title="B-One Dental"><img src="assets/press/bone.png" alt="B-One Dental" class="pl-bone"></a>
+    <ul class="award-feats wrap">
+      <li><span class="dot"></span>European Federation of Periodontology</li>
+      <li><span class="dot"></span>Con el apoyo de Haleon</li>
+      <li><span class="dot"></span>Entregado el 16 de octubre de 2026</li>
+      <li><span class="dot"></span>Innovación digital en periodoncia</li>
+    </ul>
+  </div>
+
+  <div class="spec" data-tone="light">
+    <div class="spec-card wrap">
+      <div class="spec-text">
+        <p class="eyebrow dark"><span class="dot"></span>Reconocimiento</p>
+        <h2 class="h2">Premiados por la periodoncia europea</h2>
+        <p class="spec-body">El 16 de octubre de 2026 NexoProbe recibió el segundo premio del EFP Digital Innovation Award, el reconocimiento de la European Federation of Periodontology a la innovación digital en periodoncia, con el apoyo de Haleon.</p>
+        <div class="tiles">
+          <div class="tile t-blue"><small>Posición</small><b><span data-count="2">2</span>.º</b><span>Premio europeo</span></div>
+          <div class="tile"><small>Entrega</small><b><span data-count="16">16</span></b><span>Octubre de 2026</span></div>
+          <div class="tile"><small>Prensa</small><b><span data-count="4">4</span></b><span>Medios lo han contado</span></div>
+          <div class="tile t-navy"><small>Edición</small><b><span data-count="2026" data-from="1990">2026</span></b><span>Digital Innovation Award</span></div>
+        </div>
+        <a class="btn btn-navy" href="https://www.efp.org/news-events/news/efp-digital-innovation-award-2026-winners-announced/" target="_blank" rel="noopener">Leer la noticia<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+        <div class="spec-press">
+          <p class="eyebrow dark"><span class="dot"></span>Lo han contado</p>
+          <div class="press-logos">
+            <a href="https://www.efp.org/news-events/news/efp-digital-innovation-award-2026-winners-announced/" target="_blank" rel="noopener"><img src="assets/press/efp_n.png" alt="EFP, European Federation of Periodontology" class="pl-efp"></a>
+            <a href="https://sepa.es/noticias/una-plataforma-espanola-de-ia-reconocida-entre-las-mejores-innovaciones-digitales-en-periodoncia/" target="_blank" rel="noopener"><img src="assets/press/sepa_n.png" alt="SEPA, Sociedad Española de Periodoncia" class="pl-sepa"></a>
+            <a href="https://www.eldentistamoderno.com/texto-diario/mostrar/6090197/plataforma-espanola-ia-nexoprobe-reconocida-entre-mejores-innovaciones-digitales-periodoncia-efp" target="_blank" rel="noopener"><img src="assets/press/edm_n.png" alt="El Dentista Moderno" class="pl-edm"></a>
+            <a href="https://www.b-one.dental/noticias/la-universidad-de-valencia-obtiene-el-segundo-premio-efp-digital-innovation-award-2026/" target="_blank" rel="noopener"><img src="assets/press/bone_n.png" alt="B-One Dental" class="pl-bone"></a>
+          </div>
         </div>
       </div>
+      <figure class="spec-media">
+        <img class="spec-streaks" src="assets/streaks.jpg" alt="" data-speed="-0.12">
+        <img class="spec-arch" src="assets/g_oclusal.png" alt="Arcada dental 3D en vista oclusal" width="900" height="814" data-speed="0.1">
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- PLATAFORMA -->
-<section class="frame" id="plataforma">
-  <div class="sheet center-sheet">
-    <h2 class="h2 center">Todo tu paciente en una sola pantalla</h2>
-    <p class="lead center">Periodontograma, radiografías DICOM, CBCT, modelos 3D y fotos, conectados y leídos con criterio clínico. Sin hardware propietario, desde el navegador.</p>
-
-    <div class="pillars" role="list">
-      <article class="pillar" role="listitem" data-i="0">
-        <button class="pillar-hit" type="button" aria-expanded="false" aria-controls="pd0">Ver Periodontograma 3D</button>
-        <img class="pillar-img" src="assets/g_scan34.png" alt="">
-        <h3 class="pillar-title">Periodontograma 3D</h3>
-        <div class="pillar-detail" id="pd0">
-          <div class="pd-head"><span>El sondaje, dibujado sobre la anatomía real</span><span class="pd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
-          <p>Profundidad de sondaje, recesión y sangrado se mapean sobre el modelo 3D del paciente, no sobre un avatar genérico. Lo que ves es lo que hay en boca.</p>
-        </div>
+<section class="s-platform" id="plataforma" data-tone="dark">
+  <div class="pf-bgs" aria-hidden="true">
+    <img class="is-on" src="assets/ui/p0.jpg" alt="">
+    <img src="assets/ui/p1.jpg" alt="">
+    <img src="assets/ui/p2.jpg" alt="">
+    <img src="assets/ui/p3.jpg" alt="">
+    <img src="assets/ui/p4.jpg" alt="">
+  </div>
+  <div class="pf-shade" aria-hidden="true"></div>
+  <div class="wrap pf-inner">
+    <header class="head">
+      <p class="eyebrow"><span class="dot"></span>Plataforma</p>
+      <h2 class="h2 pf-h2">Todo tu paciente en una sola pantalla</h2>
+    </header>
+    <div class="pf-panels">
+      <article class="pf-panel is-on" id="pf0" role="tabpanel" aria-labelledby="pft0">
+        <p class="pf-kicker">01 · El sondaje, dibujado sobre la anatomía real</p>
+        <h3 class="pf-title">Periodontograma 3D</h3>
+        <p class="pf-desc">Profundidad de sondaje, recesión y sangrado se mapean sobre el modelo 3D del paciente, no sobre un avatar genérico. Lo que ves es lo que hay en boca.</p>
       </article>
-      <article class="pillar is-open" role="listitem" data-i="1">
-        <button class="pillar-hit" type="button" aria-expanded="true" aria-controls="pd1">Ver Mapeo con IA</button>
-        <img class="pillar-img" src="assets/g_seg.png" alt="">
-        <h3 class="pillar-title">Mapeo con IA</h3>
-        <div class="pillar-detail" id="pd1">
-          <div class="pd-head"><span>El periodontograma base, propuesto por la IA</span><span class="pd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
-          <p class="ce">En desarrollo, camino del marcado CE</p>
-          <p>Detecta ausencias, implantes y restauraciones a partir del escaneo intraoral y propone el periodontograma de partida. El clínico revisa y confirma.</p>
-        </div>
+      <article class="pf-panel" id="pf1" role="tabpanel" aria-labelledby="pft1" hidden>
+        <p class="pf-kicker">02 · El periodontograma base, propuesto por la IA</p>
+        <h3 class="pf-title">Mapeo con IA</h3>
+        <p class="pf-ce">En desarrollo, camino del marcado CE</p>
+        <p class="pf-desc">Detecta ausencias, implantes y restauraciones a partir del escaneo intraoral y propone el periodontograma de partida. El clínico revisa y confirma.</p>
       </article>
-      <article class="pillar" role="listitem" data-i="2">
-        <button class="pillar-hit" type="button" aria-expanded="false" aria-controls="pd2">Ver Interoperabilidad</button>
-        <img class="pillar-img" src="assets/g_scan.png" alt="">
-        <h3 class="pillar-title">Interoperabilidad</h3>
-        <div class="pillar-detail" id="pd2">
-          <div class="pd-head"><span>Abre lo que ya tienes, sin cambiar de equipo</span><span class="pd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
-          <p>DICOM nativo, STL y PLY de cualquier escáner e integración HL7 y FHIR. Sin hardware propietario: funciona en el navegador.</p>
-        </div>
+      <article class="pf-panel" id="pf2" role="tabpanel" aria-labelledby="pft2" hidden>
+        <p class="pf-kicker">03 · Abre lo que ya tienes, sin cambiar de equipo</p>
+        <h3 class="pf-title">Interoperabilidad</h3>
+        <p class="pf-desc">DICOM nativo, STL y PLY de cualquier escáner e integración HL7 y FHIR. Sin hardware propietario: funciona en el navegador.</p>
       </article>
-      <article class="pillar" role="listitem" data-i="3">
-        <button class="pillar-hit" type="button" aria-expanded="false" aria-controls="pd3">Ver Evidencia clínica</button>
-        <img class="pillar-img" src="assets/g_oclusal.png" alt="">
-        <h3 class="pillar-title">Evidencia clínica</h3>
-        <div class="pillar-detail" id="pd3">
-          <div class="pd-head"><span>Estadio, grado, pronóstico y riesgo en una vista</span><span class="pd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
-          <p class="ce">En desarrollo, camino del marcado CE</p>
-          <p>Soporte a la decisión según la clasificación de 2017 y 2018: estadio y grado, pronóstico por pieza y riesgo periodontal. La decisión es siempre del odontólogo.</p>
-        </div>
+      <article class="pf-panel" id="pf3" role="tabpanel" aria-labelledby="pft3" hidden>
+        <p class="pf-kicker">04 · Estadio, grado, pronóstico y riesgo en una vista</p>
+        <h3 class="pf-title">Evidencia clínica</h3>
+        <p class="pf-ce">En desarrollo, camino del marcado CE</p>
+        <p class="pf-desc">Soporte a la decisión según la clasificación de 2017 y 2018: estadio y grado, pronóstico por pieza y riesgo periodontal. La decisión es siempre del odontólogo.</p>
       </article>
-      <article class="pillar" role="listitem" data-i="4">
-        <button class="pillar-hit" type="button" aria-expanded="false" aria-controls="pd4">Ver App del paciente</button>
-        <img class="pillar-img" src="assets/tooth_glass.png" alt="">
-        <h3 class="pillar-title">App del paciente</h3>
-        <div class="pillar-detail" id="pd4">
-          <div class="pd-head"><span>Un informe que el paciente entiende</span><span class="pd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
-          <p>Informe 3D para explicar el diagnóstico en el sillón y una app con su pasaporte de salud periodontal, sus citas y check-in con QR.</p>
-        </div>
+      <article class="pf-panel" id="pf4" role="tabpanel" aria-labelledby="pft4" hidden>
+        <p class="pf-kicker">05 · Un informe que el paciente entiende</p>
+        <h3 class="pf-title">App del paciente</h3>
+        <p class="pf-desc">Informe 3D para explicar el diagnóstico en el sillón y una app con su pasaporte de salud periodontal, sus citas y check-in con QR.</p>
       </article>
     </div>
-
-    <a class="pill" href="#fundadoras"><span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg></span>Solicitar una demo</a>
+    <div class="pf-rail">
+      <button class="round-btn" type="button" data-pf-step="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="pf-tabs" role="tablist" aria-label="Funciones de la plataforma">
+        <span class="pf-track" aria-hidden="true"><span class="pf-fill"></span></span>
+        <button role="tab" type="button" id="pft0" aria-controls="pf0" aria-selected="true"><small>01</small>Periodontograma 3D</button>
+        <button role="tab" type="button" id="pft1" aria-controls="pf1" aria-selected="false" tabindex="-1"><small>02</small>Mapeo con IA</button>
+        <button role="tab" type="button" id="pft2" aria-controls="pf2" aria-selected="false" tabindex="-1"><small>03</small>Interoperabilidad</button>
+        <button role="tab" type="button" id="pft3" aria-controls="pf3" aria-selected="false" tabindex="-1"><small>04</small>Evidencia clínica</button>
+        <button role="tab" type="button" id="pft4" aria-controls="pf4" aria-selected="false" tabindex="-1"><small>05</small>App del paciente</button>
+      </div>
+      <button class="round-btn" type="button" data-pf-step="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="pf-note">Capturas reales de la plataforma con datos de demostración.</p>
   </div>
 </section>
 
-<!-- VÍDEO DE PRESENTACIÓN -->
-<section class="frame" id="video">
-  <div class="sheet center-sheet video-sheet">
-    <h2 class="h2 center">Conoce NexoProbe en 20 segundos</h2>
-    <p class="lead center">Del sondaje a la decisión clínica, con el paciente entero en una sola pantalla.</p>
-    <div class="video-frame">
-      <video class="video-el" src="assets/nexoprobe_presentacion.mp4" poster="assets/video_poster.jpg" preload="metadata" playsinline width="1280" height="720"></video>
-      <button class="video-play" type="button" aria-label="Reproducir el vídeo de presentación de NexoProbe">
-        <span class="video-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span>Ver el vídeo</span>
-      </button>
-      <span class="video-time" aria-hidden="true">0:20</span>
-    </div>
+<!-- VÍDEO -->
+<section class="s-video" id="video" data-tone="dark">
+  <header class="head center wrap">
+    <p class="eyebrow"><span class="dot"></span>Vídeo de presentación</p>
+    <h2 class="h2">Conoce NexoProbe en 20 segundos</h2>
+    <p class="lead">Del sondaje a la decisión clínica, con el paciente entero en una sola pantalla.</p>
+  </header>
+  <div class="video-frame">
+    <video class="video-el" src="assets/nexoprobe_presentacion.mp4" poster="assets/video_poster.jpg" preload="metadata" playsinline width="1280" height="720"></video>
+    <button class="video-play" type="button" aria-label="Reproducir el vídeo de presentación de NexoProbe">
+      <span class="video-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="video-play-txt">Ver el vídeo</span>
+    </button>
+    <span class="video-time" aria-hidden="true">0:20</span>
   </div>
 </section>
 
 <!-- EQUIPO -->
-<section class="frame" id="equipo">
-  <div class="sheet team">
-    <div class="team-text">
-      <h2 class="h2">Las mentes <span class="avatars" aria-hidden="true"><img src="assets/ferran.jpg" alt=""><img src="assets/fernando.jpg" alt=""><span>+2</span></span><br>detrás de NexoProbe</h2>
-      <p>Periodoncistas, producto, negocio e inteligencia artificial. Un equipo que une la consulta diaria con la investigación para que cada decisión tenga detrás evidencia y no intuición.</p>
-      <a class="outline" href="#fundadoras">Hablar con el equipo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <div class="team-nav">
-        <button class="round-btn" type="button" data-team="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-        <button class="round-btn strong" type="button" data-team="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<section class="s-team" id="equipo" data-tone="light">
+  <div class="wrap">
+    <header class="team-head">
+      <div class="head">
+        <p class="eyebrow dark"><span class="dot"></span>Equipo NexoProbe</p>
+        <h2 class="h2">Las mentes detrás de NexoProbe</h2>
+        <p class="team-body">Periodoncistas, producto, negocio e inteligencia artificial. Un equipo que une la consulta diaria con la investigación para que cada decisión tenga detrás evidencia y no intuición.</p>
       </div>
-    </div>
-    <div class="team-viewport">
-      <div class="team-track">
-        <article class="member">
-          <div class="member-photo"><img src="assets/ferran.jpg" alt="Ferran Sánchez"><span class="tag">Dirección clínica</span></div>
-          <h3>Ferran Sánchez</h3>
-          <p>Periodoncista, profesor del Máster de Periodoncia y doctorando.</p>
-          <small>Cofundador</small>
-        </article>
-        <article class="member">
-          <div class="member-photo"><img src="assets/fernando.jpg" alt="Fernando Fernández"><span class="tag">Producto</span></div>
-          <h3>Fernando Fernández</h3>
-          <p>Odontólogo, residente de tercer año del Máster de Periodoncia y doctorando. Lleva la consulta al producto.</p>
-          <small>Cofundador</small>
-        </article>
-        <article class="member">
-          <div class="member-photo placeholder"><!-- FOTO PENDIENTE: Alejandro Hermosilla --><b>AH</b><span class="tag">Negocio y marca</span></div>
-          <h3>Alejandro Hermosilla</h3>
-          <p>Negocio internacional, marketing y marca. Autor de los roadmaps de NexoProbe.</p>
-          <small>Equipo fundador</small>
-        </article>
-        <article class="member">
-          <div class="member-photo placeholder"><!-- FOTO PENDIENTE: Raúl Aragall --><b>RA</b><span class="tag">IA y finanzas</span></div>
-          <h3>Raúl Aragall</h3>
-          <p>Inteligencia artificial y finanzas, con experiencia previa en EY. Python y SQL.</p>
-          <small>Equipo fundador</small>
-        </article>
+      <div class="team-arrows">
+        <button class="round-btn light" type="button" data-team="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="round-btn light" type="button" data-team="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-    </div>
+    </header>
+  </div>
+  <div class="team-track" tabindex="0" aria-label="Miembros del equipo">
+    <article class="member">
+      <div class="member-photo"><img src="assets/ferran.jpg" alt="Ferran Sánchez" width="560" height="700"><span class="member-num">01</span><span class="tag">Dirección clínica</span>
+        <div class="member-cap"><h3>Ferran Sánchez</h3><small>Cofundador</small></div></div>
+      <p>Periodoncista, profesor del Máster de Periodoncia y doctorando.</p>
+    </article>
+    <article class="member">
+      <div class="member-photo"><img src="assets/fernando.jpg" alt="Fernando Fernández" width="560" height="700"><span class="member-num">02</span><span class="tag">Producto</span>
+        <div class="member-cap"><h3>Fernando Fernández</h3><small>Cofundador</small></div></div>
+      <p>Odontólogo, residente de tercer año del Máster de Periodoncia y doctorando. Lleva la consulta al producto.</p>
+    </article>
+    <article class="member">
+      <div class="member-photo"><img src="assets/alejandro.jpg" alt="Alejandro Hermosilla" width="560" height="700"><span class="member-num">03</span><span class="tag">Negocio y marca</span>
+        <div class="member-cap"><h3>Alejandro Hermosilla</h3><small>Equipo fundador</small></div></div>
+      <p>Negocio internacional, marketing y marca. Autor de los roadmaps de NexoProbe.</p>
+    </article>
+    <article class="member">
+      <div class="member-photo placeholder"><!-- FOTO PENDIENTE: Raúl Aragall --><b class="mono">RA</b><span class="member-num">04</span><span class="tag">IA y finanzas</span>
+        <div class="member-cap"><h3>Raúl Aragall</h3><small>Equipo fundador</small></div></div>
+      <p>Inteligencia artificial y finanzas, con experiencia previa en EY. Python y SQL.</p>
+    </article>
   </div>
 </section>
 
 <!-- CLÍNICAS FUNDADORAS -->
-<section class="frame" id="fundadoras">
-  <div class="sheet founders">
-    <img class="founders-art" src="assets/tooth_glass.png" alt="">
+<section class="s-founders" id="fundadoras" data-tone="dark">
+  <img class="founders-art" src="assets/tooth_glass.png" alt="" data-speed="0.18">
+  <div class="wrap founders">
     <div class="founders-text">
-      <h2 class="h2">Programa Clínicas Fundadoras</h2>
+      <p class="eyebrow"><span class="dot light"></span>Programa Clínicas Fundadoras</p>
+      <h2 class="h2">Diseña NexoProbe con nosotros</h2>
       <p class="lead">Buscamos 25 clínicas que quieran trabajar con NexoProbe antes que nadie, contarnos qué necesitan y darle forma con el equipo clínico.</p>
       <div class="perks">
         <div><b>Acceso anticipado</b><span>Usa la plataforma antes del lanzamiento.</span></div>
@@ -225,26 +261,45 @@
       <label>Tipo de clínica<select name="tipo"><option>Periodoncia e implantes</option><option>Clínica general</option><option>Universidad o facultad</option><option>Grupo u hospital</option></select></label>
       <label class="check"><input type="checkbox" name="privacidad"> Acepto la política de privacidad y que NexoProbe me contacte sobre el programa.</label>
       <div class="form-actions">
-        <button class="pill" type="submit"><span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Reservar mi plaza</button>
-        <button class="outline" type="button">Demo remota</button>
+        <button class="btn btn-navy" type="submit">Reservar mi plaza<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button class="btn-outline" type="button">Demo remota</button>
       </div>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="footer-top">
-    <div><a class="wordmark light" href="#inicio">NexoProbe</a><p>Un paciente. Un entorno. Una decisión.</p></div>
-    <div class="footer-cols">
-      <div><b>Producto</b><a href="#plataforma">Plataforma</a><a href="#video">Vídeo</a></div>
-      <div><b>Proyecto</b><a href="#premio">Premio EFP</a><a href="#equipo">Equipo</a><a href="#fundadoras">Contacto</a></div>
+</main>
+
+<!-- PIE -->
+<footer class="ft" data-tone="light">
+  <div class="ft-main">
+    <div class="ft-cols">
+      <nav class="ft-nav" aria-label="Pie">
+        <p class="eyebrow dark"><span class="dot"></span>Navegación</p>
+        <a href="#inicio">Inicio</a>
+        <a href="#premio">Premio EFP</a>
+        <a href="#plataforma">Plataforma</a>
+        <a href="#video">Vídeo</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#fundadoras">Contacto</a>
+      </nav>
+      <div class="ft-side">
+        <p class="eyebrow dark"><span class="dot"></span>Idioma</p>
+        <p class="ft-lang"><a href="./" aria-current="page">Español</a> · <a href="en/" hreflang="en" lang="en">English</a></p>
+        <p class="eyebrow dark"><span class="dot"></span>NexoProbe</p>
+        <p class="ft-claim">Un paciente. Un entorno. Una decisión.</p>
+      </div>
     </div>
+    <p class="legal">NexoProbe es un proyecto nacido en la Universitat de València. Las funciones de IA para diagnóstico y tratamiento están en desarrollo, camino del marcado CE, y no se usan con pacientes. La decisión clínica es siempre del odontólogo. Las imágenes y los datos mostrados son de demostración.</p>
   </div>
-  <p class="legal">NexoProbe es un proyecto nacido en la Universitat de València. Las funciones de IA para diagnóstico y tratamiento están en desarrollo, camino del marcado CE, y no se usan con pacientes. La decisión clínica es siempre del odontólogo. Las imágenes y los datos mostrados son de demostración.</p>
+  <figure class="ft-media" aria-hidden="true">
+    <img class="ft-streaks" src="assets/streaks.jpg" alt="">
+    <img class="ft-tooth" src="assets/tooth_glass.png" alt="" data-speed="0.16">
+  </figure>
 </footer>
 
-</div>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
