@@ -268,7 +268,7 @@ section { position: relative; scroll-margin-top: 0; }
 .form h3 { margin: 0; font: 600 18px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--title); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #3A4A66; }
-.form input[type=text], .form input[type=email], .form select { min-height: 46px; border-radius: 4px; border: 1px solid #D6E2F3; padding: 0 14px; font: 400 15px var(--font); color: var(--title); background: #F7FAFE; }
+.form input[type=text], .form input[type=email], .form input[type=tel], .form select { min-height: 46px; border-radius: 4px; border: 1px solid #D6E2F3; padding: 0 14px; font: 400 15px var(--font); color: var(--title); background: #F7FAFE; }
 .form input::placeholder { color: #8A97AD; }
 .form input:focus, .form select:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 .form .check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--muted); line-height: 1.45; }
@@ -276,6 +276,12 @@ section { position: relative; scroll-margin-top: 0; }
 .form select { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231667D9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
 .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
 .form-msg { margin: 0; font-size: 14px; color: #0B7A6F; min-height: 1em; }
+.form-msg.is-error { color: #B42318; }
+.form label small { font-size: 12px; font-weight: 400; color: #8A97AD; }
+.form [aria-invalid="true"] { border-color: #D92D20; background: #FFF6F5; }
+.form .check:has([aria-invalid="true"]) { color: #B42318; }
+.form button[disabled] { opacity: .6; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- PIE ---------- */
 .ft { position: relative; background: #FFFFFF; color: var(--title); display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 30vw); min-height: 92vh; }

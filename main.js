@@ -2,8 +2,24 @@
   var root = document.documentElement;
   var lang = (root.lang || 'es').slice(0, 2);
   var T = {
-    es: { formDemo: 'Formulario de demostración: el envío aún no está conectado.', again: 'Ver de nuevo', open: 'Menú', close: 'Cerrar' },
-    en: { formDemo: 'Demo form: submissions are not connected yet.', again: 'Watch again', open: 'Menu', close: 'Close' }
+    es: {
+      formDemo: 'Formulario de demostración: el envío aún no está conectado.',
+      formSending: 'Enviando…',
+      formOk: '¡Gracias! Hemos recibido tu solicitud. En unos minutos te llegará un email de confirmación (revisa también la carpeta de spam).',
+      formErr: 'No se ha podido enviar. Comprueba tu conexión e inténtalo de nuevo.',
+      formFix: 'Revisa los campos marcados: nombre, clínica y un email válido.',
+      formPriv: 'Para continuar, acepta la política de privacidad.',
+      again: 'Ver de nuevo', open: 'Menú', close: 'Cerrar'
+    },
+    en: {
+      formDemo: 'Demo form: submissions are not connected yet.',
+      formSending: 'Sending…',
+      formOk: 'Thank you! We have received your request. A confirmation email will arrive in a few minutes (please check your spam folder too).',
+      formErr: 'We could not send it. Check your connection and try again.',
+      formFix: 'Please check the highlighted fields: name, clinic and a valid email.',
+      formPriv: 'To continue, please accept the privacy policy.',
+      again: 'Watch again', open: 'Menu', close: 'Close'
+    }
   }[lang] || {};
 
   // Capturas por sección (?shot=<id>): usado por cook/tools/harness.py
@@ -230,10 +246,55 @@
     });
   }
 
-  // ---------- Formulario (aún sin envío real) ----------
+  // ---------- Formulario: envía a Google Apps Script (data-endpoint del <form>) ----------
   var form = document.querySelector('.form');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    form.querySelector('.form-msg').textContent = T.formDemo;
-  });
+  if (form) {
+    var msg = form.querySelector('.form-msg');
+    var say = function (text, isError) { msg.textContent = text; msg.classList.toggle('is-error', !!isError); };
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
+    form.addEventListener('change', function (e) { e.target.removeAttribute('aria-invalid'); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.classList.contains('is-sending')) return;
+
+      // Validación
+      var bad = [];
+      ['nombre', 'clinica'].forEach(function (n) { if (!form.elements[n].value.trim()) bad.push(form.elements[n]); });
+      if (!EMAIL_RE.test(form.elements.email.value.trim())) bad.push(form.elements.email);
+      var priv = form.elements.privacidad;
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      bad.forEach(function (el) { el.setAttribute('aria-invalid', 'true'); });
+      if (!priv.checked) priv.setAttribute('aria-invalid', 'true');
+      if (bad.length) { say(T.formFix, true); bad[0].focus(); return; }
+      if (!priv.checked) { say(T.formPriv, true); priv.focus(); return; }
+
+      var endpoint = form.getAttribute('data-endpoint');
+      if (!endpoint) { say(T.formDemo, true); return; }
+
+      // Qué botón se pulsó: «Reservar mi plaza» (plaza) o «Demo remota» (demo)
+      var by = e.submitter || document.activeElement;
+      form.elements.solicitud.value = by && by.value === 'demo' ? 'demo' : 'plaza';
+
+      var data = new URLSearchParams(new FormData(form));
+      data.set('idioma', lang);
+      data.set('pagina', location.href.split('#')[0]);
+
+      var buttons = form.querySelectorAll('button');
+      form.classList.add('is-sending');
+      buttons.forEach(function (b) { b.disabled = true; });
+      say(T.formSending);
+
+      // no-cors: Apps Script no deja leer la respuesta; si la red responde, el envío ha llegado.
+      fetch(endpoint, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () { form.reset(); say(T.formOk); })
+        .catch(function () { say(T.formErr, true); })
+        .then(function () {
+          form.classList.remove('is-sending');
+          buttons.forEach(function (b) { b.disabled = false; });
+        });
+    });
+  }
 })();

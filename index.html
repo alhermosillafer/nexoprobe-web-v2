@@ -99,11 +99,11 @@
           <div class="tile"><small>Prensa</small><b><span data-count="4">4</span></b><span>Medios lo han contado</span></div>
           <div class="tile t-navy"><small>Edición</small><b><span data-count="2026" data-from="1990">2026</span></b><span>Digital Innovation Award</span></div>
         </div>
-        <a class="btn btn-navy" href="https://www.efp.org/news-events/news/efp-digital-innovation-award-2026-winners-announced/" target="_blank" rel="noopener">Leer la noticia<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+        <a class="btn btn-navy" href="https://www.efp.org/publications-hub/digital-innovation-how-connected-data-can-improve-clinical-decision-making/#c17722" target="_blank" rel="noopener">Leer la noticia<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
         <div class="spec-press">
           <p class="eyebrow dark"><span class="dot"></span>Lo han contado</p>
           <div class="press-logos">
-            <a href="https://www.efp.org/news-events/news/efp-digital-innovation-award-2026-winners-announced/" target="_blank" rel="noopener"><img src="assets/press/efp_n.png" alt="EFP, European Federation of Periodontology" class="pl-efp"></a>
+            <a href="https://www.efp.org/publications-hub/digital-innovation-how-connected-data-can-improve-clinical-decision-making/#c17722" target="_blank" rel="noopener"><img src="assets/press/efp_n.png" alt="EFP, European Federation of Periodontology" class="pl-efp"></a>
             <a href="https://sepa.es/noticias/una-plataforma-espanola-de-ia-reconocida-entre-las-mejores-innovaciones-digitales-en-periodoncia/" target="_blank" rel="noopener"><img src="assets/press/sepa_n.png" alt="SEPA, Sociedad Española de Periodoncia" class="pl-sepa"></a>
             <a href="https://www.eldentistamoderno.com/texto-diario/mostrar/6090197/plataforma-espanola-ia-nexoprobe-reconocida-entre-mejores-innovaciones-digitales-periodoncia-efp" target="_blank" rel="noopener"><img src="assets/press/edm_n.png" alt="El Dentista Moderno" class="pl-edm"></a>
             <a href="https://www.b-one.dental/noticias/la-universidad-de-valencia-obtiene-el-segundo-premio-efp-digital-innovation-award-2026/" target="_blank" rel="noopener"><img src="assets/press/bone_n.png" alt="B-One Dental" class="pl-bone"></a>
@@ -250,19 +250,23 @@
       </div>
       <p class="founders-note">Servidores en la UE y RGPD. Sin hardware propietario.</p>
     </div>
-    <form class="form" novalidate>
+    <form class="form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbwcp9_lxl4xwoS_UTGsgV7yFiDySafDTbXLxjLzHTaKrxNW0vsW4KRRKtKJGeI5Q8pErw/exec">
       <h3>Reserva tu plaza</h3>
       <div class="form-grid">
-        <label>Nombre y apellidos<input type="text" name="nombre" autocomplete="name" placeholder="Dra. Laura Martín"></label>
-        <label>Clínica<input type="text" name="clinica" autocomplete="organization" placeholder="Nombre de la clínica"></label>
-        <label>Email profesional<input type="email" name="email" autocomplete="email" placeholder="tu@clinica.es"></label>
-        <label>Ciudad<input type="text" name="ciudad" autocomplete="address-level2" placeholder="Valencia"></label>
+        <label>Nombre y apellidos<input type="text" name="nombre" autocomplete="name" placeholder="Dra. Laura Martín" required maxlength="120"></label>
+        <label>Clínica<input type="text" name="clinica" autocomplete="organization" placeholder="Nombre de la clínica" required maxlength="120"></label>
+        <label>Email profesional<input type="email" name="email" autocomplete="email" placeholder="tu@clinica.es" required maxlength="120"></label>
+        <label><span>Teléfono <small>(opcional)</small></span><input type="tel" name="telefono" autocomplete="tel" placeholder="+34 600 000 000" maxlength="30"></label>
+        <label>Ciudad<input type="text" name="ciudad" autocomplete="address-level2" placeholder="Valencia" maxlength="80"></label>
+        <label>Tipo de clínica<select name="tipo"><option value="Periodoncia e implantes">Periodoncia e implantes</option><option value="Clínica general">Clínica general</option><option value="Universidad o facultad">Universidad o facultad</option><option value="Grupo u hospital">Grupo u hospital</option></select></label>
       </div>
-      <label>Tipo de clínica<select name="tipo"><option>Periodoncia e implantes</option><option>Clínica general</option><option>Universidad o facultad</option><option>Grupo u hospital</option></select></label>
-      <label class="check"><input type="checkbox" name="privacidad"> Acepto la política de privacidad y que NexoProbe me contacte sobre el programa.</label>
+      <label class="check"><input type="checkbox" name="privacidad" required> Acepto la política de privacidad y que NexoProbe me contacte sobre el programa.</label>
+      <!-- Campo trampa anti-spam: invisible para personas, los bots lo rellenan -->
+      <div class="hp" aria-hidden="true"><label>Web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="solicitud" value="plaza">
       <div class="form-actions">
-        <button class="btn btn-navy" type="submit">Reservar mi plaza<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-        <button class="btn-outline" type="button">Demo remota</button>
+        <button class="btn btn-navy" type="submit" value="plaza">Reservar mi plaza<span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button class="btn-outline" type="submit" value="demo">Demo remota</button>
       </div>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
